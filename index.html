@@ -1,0 +1,60 @@
+<div id="player"></div>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1500 });
+
+    // 커스텀 커서 및 잔상 효과
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        
+        const trail = document.createElement('div');
+        trail.className = 'cursor-dot';
+        trail.style.left = e.clientX + 'px';
+        trail.style.top = e.clientY + 'px';
+        trail.style.width = '2px'; trail.style.height = '2px'; trail.style.opacity = '0.5';
+        document.body.appendChild(trail);
+        setTimeout(() => {
+            trail.style.opacity = '0';
+            setTimeout(() => trail.remove(), 500);
+        }, 50);
+    });
+
+    // 유튜브 IFrame API 로드 및 설정
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var player;
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+            height: '0',
+            width: '0',
+            videoId: 'X-2NkZHkRl0', // 찾으신 ID 적용
+            playerVars: { 
+                'autoplay': 0, 
+                'controls': 0,
+                'loop': 1,
+                'playlist': 'X-2NkZHkRl0' // 반복 재생을 위해 ID 한 번 더 입력
+            }
+        });
+    }
+
+    let isPlaying = false;
+    function toggleMusic() {
+        const btn = document.querySelector('.music-btn');
+        if (!player) return;
+        
+        if (isPlaying) {
+            player.pauseVideo();
+            btn.innerText = "PLAY AMBIENT";
+        } else {
+            player.playVideo();
+            btn.innerText = "STOP AMBIENT";
+        }
+        isPlaying = !isPlaying;
+    }
+</script>
